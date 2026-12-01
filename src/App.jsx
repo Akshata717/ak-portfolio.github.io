@@ -505,7 +505,7 @@ function About() {
                 Interests
               </p>
               <ul className="flex flex-col gap-2">
-                {['Software Engineering', 'Machine Learning', 'Hardware / Embedded', 'Creative Technology'].map((s) => (
+                {['Software Engineering', 'Machine Learning / AI', 'Hardware', 'Reading'].map((s) => (
                   <li key={s} className="text-[14px] text-[#333]">{s}</li>
                 ))}
               </ul>
@@ -520,7 +520,7 @@ function About() {
               <p className="text-[14px] text-[#333] leading-relaxed">
                 B.CS Computer Science<br />
                 University of Waterloo<br />
-                2022 — 2027
+                2025 — 2030
               </p>
             </div>
           </div>
@@ -560,9 +560,9 @@ function Contact() {
 
         <div className="border-t border-white/20 pt-10 flex flex-col sm:flex-row sm:items-center gap-8 sm:gap-16">
           {[
-            { label: 'Email', href: 'mailto:ak@example.com', display: 'ak@uwaterloo.ca' },
-            { label: 'GitHub', href: 'https://github.com', display: 'github.com/ak' },
-            { label: 'LinkedIn', href: 'https://linkedin.com', display: 'linkedin.com/in/ak' },
+            { label: 'Email', href: 'mailto:ak@example.com', display: 'aachalku@uwaterloo.ca' },
+            { label: 'GitHub', href: 'https://github.com/Akshata717', display: 'github.com/Akshata717' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/akshata-achal-k/', display: 'linkedin.com/in/akshata-achal-k/' },
           ].map(({ label, href, display }) => (
             <div key={label}>
               <p
