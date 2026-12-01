@@ -20,6 +20,14 @@ const PROJECTS = [
     tech: ['Python', 'PyTorch', 'OpenCV', 'MediaPipe'],
     img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&h=540&fit=crop&auto=format',
   },
+   {
+    num: '03',
+    name: 'Unscroll',
+    tags: 'Chrome Extension',
+    desc: 'A daily journaling app with AI-powered reflection prompts, mood tracking, and semantic search across past entries. Built to help develop a consistent writing habit.',
+    tech: ['React Native', 'OpenAI', 'Supabase'],
+    img: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=900&h=540&fit=crop&auto=format',
+  }
 ]
 
 const PLAYGROUND_ITEMS = [
