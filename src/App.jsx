@@ -138,7 +138,7 @@ function Hero() {
 
 
           <h1
-            style={{ fontFamily: 'var(--font-display)', fontWeight: 900, lineHeight: 1.05 }}
+            style={{ fontFamily: 'Myfont-Regular', fontWeight: 900, lineHeight: 1.05 }}
             className="text-[clamp(52px,9vw,96px)] text-black mb-8 tracking-tight"
           >
             Hi, I'm AK.
