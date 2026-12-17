@@ -1,7 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 //import mePhoto from './assets/ak-pic.jpg'
-
-const NAV_LINKS = ['Work', 'Playground', 'About', 'Contact']
 
 const PROJECTS = [
   {
@@ -11,6 +9,17 @@ const PROJECTS = [
     desc: 'A daily journaling app with AI-powered reflection prompts, mood tracking, and semantic search across past entries. Built to help develop a consistent writing habit.',
     tech: ['React Native', 'OpenAI', 'Supabase'],
     img: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=900&h=540&fit=crop&auto=format',
+    longDesc: 'A longer write-up of the project, the problem it solves, how it works...',
+    media: '/lighthouse-demo.mp4',
+    mediaType: 'video',
+    learnings: [
+      'What you learned #1',
+      'What you learned #2',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Akshata717/lighthouse' },
+      { label: 'Live demo', href: 'https://...' },
+    ],
   },
   {
     num: '02',
@@ -19,15 +28,25 @@ const PROJECTS = [
     desc: 'Real-time American Sign Language recognition using a custom CNN trained on 80,000+ hand gesture images. Achieves 95% accuracy across the full ASL alphabet.',
     tech: ['Python', 'PyTorch', 'OpenCV', 'MediaPipe'],
     img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&h=540&fit=crop&auto=format',
+    longDesc: 'A longer write-up of the project, the problem it solves, how it works...',
+    media: '/ASL.mp4',
+    mediaType: 'video',
+    learnings: [
+      'What you learned #1',
+      'What you learned #2',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Akshata717/asl-interpreter' }
+    ],
   },
-   {
+  {
     num: '03',
     name: 'Unscroll',
     tags: 'Chrome Extension',
     desc: 'A daily journaling app with AI-powered reflection prompts, mood tracking, and semantic search across past entries. Built to help develop a consistent writing habit.',
     tech: ['React Native', 'OpenAI', 'Supabase'],
     img: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=900&h=540&fit=crop&auto=format',
-  }
+  },
 ]
 
 const PLAYGROUND_ITEMS = [
@@ -40,17 +59,26 @@ const PLAYGROUND_ITEMS = [
     desc: 'Minimal weather display with hourly animation and air quality index.',
     longDesc: 'A minimal weather widget with smooth hourly transition animations, current air quality index, and a clean typographic layout designed to feel calm rather than cluttered with data.',
     tech: ['React', 'Weather API'],
-    media: '/weather-widget.mp4',   // or '/weather-widget.png'
-    mediaType: 'video',              // or 'image'
+    media: '/weather-widget.mp4', // or '/weather-widget.png'
+    mediaType: 'video', // or 'image'
     learnings: [
       'How to debounce rapid API calls when the location search updates on every keystroke',
       'Handling loading and error states gracefully so the widget never shows a blank screen',
       'Using CSS transitions instead of JS animation libraries for smoother, cheaper hourly transitions',
     ],
   },
-  { name: 'Creative Coding', 
+  {
+    name: 'Creative Coding',
     desc: 'Some Fractals and cool designs in p5.js!',
-    media: '/Leaf.png' },
+    media: '/Leaf.png',
+  },
+]
+
+const NAV_ITEMS = [
+  { label: 'Work', id: 'work' },
+  { label: 'Playground', id: 'playground' },
+  { label: 'About', id: 'about' },
+  { label: 'Contact', id: 'contact' },
 ]
 
 function Nav() {
@@ -77,12 +105,7 @@ function Nav() {
 
         {/* Desktop nav */}
         <ul className="hidden md:flex items-center gap-8">
-          {[
-            { label: 'Work', id: 'work' },
-            { label: 'Playground', id: 'playground' },
-            { label: 'About', id: 'about' },
-            { label: 'Contact', id: 'contact' },
-          ].map(({ label, id }) => (
+          {NAV_ITEMS.map(({ label, id }) => (
             <li key={id}>
               <button
                 onClick={() => scrollTo(id)}
@@ -109,12 +132,7 @@ function Nav() {
       {/* Mobile menu */}
       {open && (
         <div className="md:hidden border-t border-[var(--border)] bg-white px-8 py-6 flex flex-col gap-5">
-          {[
-            { label: 'Work', id: 'work' },
-            { label: 'Playground', id: 'playground' },
-            { label: 'About', id: 'about' },
-            { label: 'Contact', id: 'contact' },
-          ].map(({ label, id }) => (
+          {NAV_ITEMS.map(({ label, id }) => (
             <button
               key={id}
               onClick={() => scrollTo(id)}
@@ -135,8 +153,6 @@ function Hero() {
       <div className="flex flex-col-reverse md:flex-row md:items-center justify-center gap-12 md:gap-20">
         {/* Text */}
         <div className="max-w-[600px] text-center md:text-left">
-
-
           <h1
             style={{ fontFamily: 'Myfont-Regular', fontWeight: 900, lineHeight: 1.05 }}
             className="text-[clamp(52px,9vw,96px)] text-black mb-8 tracking-tight"
@@ -148,7 +164,7 @@ function Hero() {
             style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontWeight: 400 }}
             className="text-[clamp(18px,2.8vw,28px)] text-black mb-6 leading-snug"
           >
-            Computer Science @ Waterloo. Varsity athlete.<br />a builder of all sorts.
+            Computer Science @ UWaterloo.<br /> Varsity athlete.<br />a builder of all sorts.
           </p>
 
           <p
@@ -173,7 +189,6 @@ function Hero() {
             src="/ak-pic.jpg"
             alt="AK"
             className="w-full h-full object-cover"
-        
           />
         </div>
       </div>
@@ -183,7 +198,8 @@ function Hero() {
     </section>
   )
 }
-function ProjectCard({ project, index }) {
+
+function ProjectCard({ project, index, onClick }) {
   const [hovered, setHovered] = useState(false)
 
   return (
@@ -191,6 +207,7 @@ function ProjectCard({ project, index }) {
       className="group cursor-pointer"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onClick={onClick}
     >
       {/* Image */}
       <div className="relative overflow-hidden bg-[var(--muted)] mb-5" style={{ aspectRatio: '16/9' }}>
@@ -263,6 +280,8 @@ function ProjectCard({ project, index }) {
 }
 
 function Work() {
+  const [selected, setSelected] = useState(null)
+
   return (
     <section id="work" className="py-24 px-8 max-w-[1200px] mx-auto">
       <div className="flex items-baseline justify-between mb-16 border-b border-[var(--border-strong)] pb-4">
@@ -282,14 +301,36 @@ function Work() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
         {PROJECTS.map((p, i) => (
-          <ProjectCard key={p.num} project={p} index={i} />
+          <ProjectCard
+            key={p.num}
+            project={p}
+            index={i}
+            onClick={() => setSelected(p)}
+          />
         ))}
       </div>
+
+      <ProjectModal item={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }
-function PlaygroundModal({ item, onClose }) {
+
+function ProjectModal({ item, onClose }) {
+  // Close on Escape + lock background scroll while open
+  useEffect(() => {
+    if (!item) return
+    const onKey = (e) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [item, onClose])
+
   if (!item) return null
+
+  const mediaSrc = item.media || item.img
 
   return (
     <div
@@ -299,7 +340,7 @@ function PlaygroundModal({ item, onClose }) {
       <div className="absolute inset-0 bg-black/60" />
 
       <div
-        className="relative bg-white max-w-[560px] w-full max-h-[85vh] overflow-y-auto p-8 md:p-10 border border-[var(--border-strong)]"
+        className="relative bg-white max-w-[900px] w-full max-h-[90vh] overflow-y-auto p-8 md:p-10 border border-[var(--border-strong)]"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -310,6 +351,15 @@ function PlaygroundModal({ item, onClose }) {
           ✕
         </button>
 
+        {item.tags && (
+          <p
+            style={{ fontFamily: 'var(--font-mono)' }}
+            className="text-[11px] text-[var(--muted-foreground)] tracking-wider mb-2"
+          >
+            {item.tags}
+          </p>
+        )}
+
         <h3
           style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}
           className="text-[24px] text-black mb-4 tracking-tight pr-8"
@@ -317,25 +367,23 @@ function PlaygroundModal({ item, onClose }) {
           {item.name}
         </h3>
 
-        {/* Media */}
-        {item.media && (
-          <div className="mb-6 overflow-hidden border border-[var(--border)]">
-            {item.mediaType === 'video' ? (
-              <video
-                src={item.media}
-                controls
-                className="w-full h-auto block"
-              />
-            ) : (
-              <img
-                src={item.media}
-                alt={item.name}
-                className="w-full h-auto block"
-              />
-            )}
-          </div>
-        )}
-
+          {mediaSrc && (
+            <div className="mb-6 flex justify-center">
+              {item.mediaType === 'video' ? (
+                <video
+                  src={mediaSrc}
+                  controls
+                  className="w-full max-w-[600px] h-auto block border border-[var(--border)]"
+                />
+              ) : (
+                <img
+                  src={mediaSrc}
+                  alt={item.name}
+                  className="w-full h-auto block border border-[var(--border)]"
+                />
+              )}
+            </div>
+          )}
         <p className="text-[14px] text-[#444] leading-relaxed mb-6">
           {item.longDesc || item.desc}
         </p>
@@ -350,6 +398,22 @@ function PlaygroundModal({ item, onClose }) {
               >
                 {t}
               </span>
+            ))}
+          </div>
+        )}
+
+        {item.links && (
+          <div className="flex flex-wrap gap-6 mb-6">
+            {item.links.map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[13px] font-medium text-black border-b border-black pb-px hover:opacity-50 transition-opacity"
+              >
+                {label} ↗
+              </a>
             ))}
           </div>
         )}
@@ -413,11 +477,10 @@ function Playground() {
         </div>
       </div>
 
-      <PlaygroundModal item={selected} onClose={() => setSelected(null)} />
+      <ProjectModal item={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }
-
 
 function PlaygroundCard({ item, index, onClick }) {
   const [hovered, setHovered] = useState(false)
@@ -464,37 +527,34 @@ function About() {
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-16 lg:gap-24 items-start">
         {/* Text */}
         <div>
+          <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
+            <strong>Varsity Field Hockey</strong>
+            <ul className="ml-6" style={{ listStyleType: 'disc' }}>
+              <li>20–25 hours of training and competition per week</li>
+              <li>OUA Bronze Medalist</li>
+              <li>Former Team Ontario Field Hockey Player</li>
+            </ul>
+          </div>
 
-  <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
-  <strong>Varsity Field Hockey</strong>
+          <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
+            <div><strong>Student Researcher</strong></div>
+            <ul className="ml-6" style={{ listStyleType: 'disc' }}>
+              <li>DRP Mentee (Fall 2026)</li>
+              <li>Exploring Automatic Sequences</li>
+              <li>Working closely with a UW Graduate student and other students</li>
+            </ul>
+          </div>
 
-  <ul className="ml-6" style={{ listStyleType: 'disc' }}>
-    <li>20–25 hours of training and competition per week</li>
-    <li>OUA Bronze Medalist</li>
-    <li>Former Team Ontario Field Hockey Player</li>
-  </ul>
-</div>
-
-<div className="text-[16px] leading-[1.8] text-[#222] mb-12">
-  <div><strong>Student Researcher</strong></div>
-  <ul className="ml-6" style={{ listStyleType: 'disc' }}>
-    <li>DRP Mentee (Fall 2026)</li>
-    <li>Exploring Automatic Sequences</li>
-    <li>Working closely with a UW Graduate student and other students</li>
-  </ul>
-</div>
-
-<div className="text-[16px] leading-[1.8] text-[#222] mb-12">
-  <div><strong>Academic Facilitator @ Steamoji</strong></div>
-  <ul className="ml-6" style={{ listStyleType: 'disc' }}>
-    <li>Created 100+ Python, Arduino & CAD projects for curriculum</li>
-    <li>Designed original wireless 3D-printed Battle Bot and Arduino drawbridge camps</li>
-    <li>Helped increase sign-up rates by 33% through trial sessions</li>
-    <li>Used data analysis to help reduce operating costs by 20%</li>
-    <li>Taught hands-on STEAM activities to students of various ages</li>
-  </ul>
-</div>
-         
+          <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
+            <div><strong>Academic Facilitator @ Steamoji</strong></div>
+            <ul className="ml-6" style={{ listStyleType: 'disc' }}>
+              <li>Created 100+ Python, Arduino & CAD projects for curriculum</li>
+              <li>Designed original wireless 3D-printed Battle Bot and Arduino drawbridge camps</li>
+              <li>Helped increase sign-up rates by 33% through trial sessions</li>
+              <li>Used data analysis to help reduce operating costs by 20%</li>
+              <li>Taught hands-on STEAM activities to students of various ages</li>
+            </ul>
+          </div>
 
           <div className="grid grid-cols-2 gap-8 border-t border-[var(--border)] pt-8">
             <div>
@@ -560,7 +620,7 @@ function Contact() {
 
         <div className="border-t border-white/20 pt-10 flex flex-col sm:flex-row sm:items-center gap-8 sm:gap-16">
           {[
-            { label: 'Email', href: 'mailto:ak@example.com', display: 'aachalku@uwaterloo.ca' },
+            { label: 'Email', href: 'mailto:aachalku@uwaterloo.ca', display: 'aachalku@uwaterloo.ca' },
             { label: 'GitHub', href: 'https://github.com/Akshata717', display: 'github.com/Akshata717' },
             { label: 'LinkedIn', href: 'https://www.linkedin.com/in/akshata-achal-k/', display: 'linkedin.com/in/akshata-achal-k/' },
           ].map(({ label, href, display }) => (
@@ -607,7 +667,6 @@ function Footer() {
           style={{ fontFamily: 'var(--font-mono)' }}
           className="text-[11px] text-white/30 tracking-wide"
         >
-          © 2026
         </span>
       </div>
     </footer>
