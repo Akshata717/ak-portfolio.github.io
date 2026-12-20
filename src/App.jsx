@@ -50,10 +50,7 @@ const PROJECTS = [
 ]
 
 const PLAYGROUND_ITEMS = [
-  { name: 'Arduino Robot Hand', desc: 'Servo-actuated hand controlled via EMG sensors and a custom glove.' },
-  { name: 'Hieroglyph Neural Net', desc: 'CNN that classifies ancient Egyptian hieroglyphs from photograph input.' },
-  { name: 'Midnight Observatory', desc: 'Live sky map with ISS tracking and light pollution overlay.' },
-  { name: 'World Cup Simulator', desc: 'Monte Carlo tournament simulator with historical Elo ratings.' },
+
   {
     name: 'Weather Widget',
     desc: 'Minimal weather display with hourly animation and air quality index.',
@@ -72,6 +69,12 @@ const PLAYGROUND_ITEMS = [
     desc: 'Some Fractals and cool designs in p5.js!',
     media: '/Leaf.png',
   },
+    {
+    name: 'Hardware Projects',
+    desc: 'cool things!',
+    media: '/drawbridge.mp4',
+    mediaType: 'video'
+  }
 ]
 
 const NAV_ITEMS = [
