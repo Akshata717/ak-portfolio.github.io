@@ -1,13 +1,11 @@
-# ak-portfolio.github.io
+# AK's Personal Portfolio
 
 ## About
 
 My personal portfolio website, showcasing what I'm working on, learning, and creating.
 
 ## Tech Stack
-
-- React
-- [Your other technologies]
+React, JavaScript, HTML, CSS
 
 ## Live Website
 
