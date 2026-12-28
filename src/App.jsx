@@ -530,14 +530,6 @@ function About() {
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-16 lg:gap-24 items-start">
         {/* Text */}
         <div>
-          <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
-            <strong>Varsity Field Hockey</strong>
-            <ul className="ml-6" style={{ listStyleType: 'disc' }}>
-              <li>20–25 hours of training and competition per week</li>
-              <li>OUA Bronze Medalist</li>
-              <li>Former Team Ontario Field Hockey Player</li>
-            </ul>
-          </div>
 
           <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
             <div><strong>Student Researcher</strong></div>
@@ -559,20 +551,30 @@ function About() {
             </ul>
           </div>
 
+          <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
+            <strong>Varsity Field Hockey</strong>
+            <ul className="ml-6" style={{ listStyleType: 'disc' }}>
+              <li>20–25 hours of training and competition per week</li>
+              <li>OUA Bronze Medalist</li>
+              <li>Former Team Ontario Field Hockey Player</li>
+            </ul>
+          </div>
+          <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
+            <div><strong>outside the classroom</strong></div>
+            <ul className="list-disc ml-6">
+              <li>
+                <a
+                  href="https://substack.com/@akintheworks"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 hover:text-[#8B9B83] transition-colors"
+                >
+                  my poetry
+                </a>
+              </li>
+            </ul>
+          </div>
           <div className="grid grid-cols-2 gap-8 border-t border-[var(--border)] pt-8">
-            <div>
-              <p
-                style={{ fontFamily: 'var(--font-mono)' }}
-                className="text-[10px] tracking-[0.2em] uppercase text-[var(--muted-foreground)] mb-3"
-              >
-                Interests
-              </p>
-              <ul className="flex flex-col gap-2">
-                {['Software Engineering', 'Machine Learning / AI', 'Hardware', 'Reading'].map((s) => (
-                  <li key={s} className="text-[14px] text-[#333]">{s}</li>
-                ))}
-              </ul>
-            </div>
             <div>
               <p
                 style={{ fontFamily: 'var(--font-mono)' }}
@@ -589,22 +591,7 @@ function About() {
           </div>
         </div>
 
-        {/* Photo placeholder */}
-        <div className="lg:sticky lg:top-20">
-          <div
-            className="bg-[var(--muted)] w-full aspect-[3/4] flex items-end p-6"
-            style={{ border: '1px solid var(--border)' }}
-          >
-            <div>
-              <p
-                style={{ fontFamily: 'var(--font-mono)' }}
-                className="text-[10px] text-[var(--muted-foreground)] tracking-wider"
-              >
-                AK — Waterloo, ON
-              </p>
-            </div>
-          </div>
-        </div>
+
       </div>
     </section>
   )
