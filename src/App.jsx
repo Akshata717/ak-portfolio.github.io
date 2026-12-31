@@ -1,51 +1,39 @@
 import { useState, useEffect } from 'react'
-//import mePhoto from './assets/ak-pic.jpg'
+
 
 const PROJECTS = [
   {
     num: '01',
     name: 'Lighthouse',
     tags: 'Journaling app / AI',
-    desc: 'A daily journaling app with AI-powered reflection prompts, mood tracking, and semantic search across past entries. Built to help develop a consistent writing habit.',
-    tech: ['React Native', 'OpenAI', 'Supabase'],
-    img: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=900&h=540&fit=crop&auto=format',
-    longDesc: 'A longer write-up of the project, the problem it solves, how it works...',
-    media: '/lighthouse-demo.mp4',
-    mediaType: 'video',
-    learnings: [
-      'What you learned #1',
-      'What you learned #2',
-    ],
+    desc: '"To remind you the light always comes back." A journaling app with one page a day, writing prompts, and AI reflections inspired by CBT to help you notice thinking patterns.',
+    tech: ['React', 'TypeScript', 'FastAPI', 'Python', 'Supabase', 'Gemini API'],
+    img: '/lighthouse.png',
     links: [
       { label: 'GitHub', href: 'https://github.com/Akshata717/lighthouse' },
-      { label: 'Live demo', href: 'https://...' },
     ],
   },
   {
     num: '02',
     name: 'ASL Recognition',
     tags: 'Computer vision / machine learning',
-    desc: 'Real-time American Sign Language recognition using a custom CNN trained on 80,000+ hand gesture images. Achieves 95% accuracy across the full ASL alphabet.',
-    tech: ['Python', 'PyTorch', 'OpenCV', 'MediaPipe'],
-    img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=900&h=540&fit=crop&auto=format',
-    longDesc: 'A longer write-up of the project, the problem it solves, how it works...',
-    media: '/ASL.mp4',
-    mediaType: 'video',
-    learnings: [
-      'What you learned #1',
-      'What you learned #2',
-    ],
+    desc: 'A real-time ASL fingerspelling recognizer that spells out words from your webcam. It reads MediaPipe hand landmarks and reaches 96.6% accuracy on later, held-out recordings.',
+    tech: ['Python', 'MediaPipe', 'scikit-learn', 'Random Forest'],
+    img: '/asl.gif',
     links: [
-      { label: 'GitHub', href: 'https://github.com/Akshata717/asl-interpreter' }
+      { label: 'GitHub', href: 'https://github.com/Akshata717/asl-interpreter' },
     ],
   },
   {
-    num: '03',
+
     name: 'Unscroll',
-    tags: 'Chrome Extension',
-    desc: 'A daily journaling app with AI-powered reflection prompts, mood tracking, and semantic search across past entries. Built to help develop a consistent writing habit.',
-    tech: ['React Native', 'OpenAI', 'Supabase'],
-    img: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?w=900&h=540&fit=crop&auto=format',
+    tags: 'Chrome extension',
+    desc: '"Stay connected, not constantly scrolling." Blocks YouTube Shorts, Instagram Reels and all of TikTok, with a toggle for each, while the rest of YouTube and Instagram keeps working.',
+    tech: ['JavaScript', 'HTML/CSS', 'Chrome Extension APIs', 'Manifest V3'],
+    img: '/unscroll.gif',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Akshata717/unscroll' },
+    ],
   },
 ]
 
@@ -65,16 +53,18 @@ const PLAYGROUND_ITEMS = [
     ],
   },
   {
-    name: 'Creative Coding',
-    desc: 'Some Fractals and cool designs in p5.js!',
-    media: '/Leaf.png',
-  },
-    {
     name: 'Hardware Projects',
-    desc: 'cool things!',
+    desc: 'drawbrigdes + more coming',
     media: '/drawbridge.mp4',
     mediaType: 'video'
-  }
+  },
+  {
+    name: 'Unbeatable Tic Tac Toe',
+    desc: 'can you beat it?',
+    media:'/ttt.mp4',
+    mediaType: 'video',
+    links: [{ label: 'Play it', href: 'https://editor.p5js.org/akshata.achalkumar/full/xCkb0jjO2' }],
+  },
 ]
 
 const NAV_ITEMS = [
@@ -170,12 +160,6 @@ function Hero() {
             Computer Science @ UWaterloo.<br /> Varsity athlete.<br />a builder of all sorts.
           </p>
 
-          <p
-            style={{ fontFamily: 'var(--font-mono)' }}
-            className="text-[12px] text-[var(--muted-foreground)] tracking-wider mb-14"
-          >
-            Software · AI · Hardware · Creative Projects
-          </p>
 
           <button
             onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
@@ -201,53 +185,30 @@ function Hero() {
     </section>
   )
 }
-
-function ProjectCard({ project, index, onClick }) {
-  const [hovered, setHovered] = useState(false)
-
+function ProjectCard({ project }) {
   return (
-    <article
-      className="group cursor-pointer"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onClick={onClick}
-    >
-      {/* Image */}
-      <div className="relative overflow-hidden bg-[var(--muted)] mb-5" style={{ aspectRatio: '16/9' }}>
+    <article>
+      <div className="overflow-hidden bg-[var(--muted)] mb-5" style={{ aspectRatio: '16/9' }}>
         <img
           src={project.img}
           alt={project.name}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out"
-          style={{ transform: hovered ? 'scale(1.03)' : 'scale(1)', filter: 'grayscale(100%)' }}
-        />
-        <div
-          className="absolute inset-0 bg-black transition-opacity duration-300"
-          style={{ opacity: hovered ? 0.08 : 0 }}
+          className="w-full h-full object-contain"
         />
       </div>
 
-      {/* Meta */}
-      <div className="flex items-start justify-between gap-4 mb-3">
-        <div className="flex items-baseline gap-4">
-          <span
-            style={{ fontFamily: 'var(--font-mono)' }}
-            className="text-[11px] text-[var(--muted-foreground)] tracking-widest shrink-0"
-          >
-            {project.num}
-          </span>
-          <h3
-            style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}
-            className="text-[22px] text-black tracking-tight leading-tight"
-          >
-            {project.name}
-          </h3>
-        </div>
+      <div className="flex items-baseline gap-4 mb-3">
         <span
-          className="text-[11px] text-black transition-opacity shrink-0 mt-1"
-          style={{ opacity: hovered ? 1 : 0 }}
+          style={{ fontFamily: 'var(--font-mono)' }}
+          className="text-[11px] text-[var(--muted-foreground)] tracking-widest shrink-0"
         >
-          →
+          {project.num}
         </span>
+        <h3
+          style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}
+          className="text-[22px] text-black tracking-tight leading-tight"
+        >
+          {project.name}
+        </h3>
       </div>
 
       <p
@@ -273,18 +234,26 @@ function ProjectCard({ project, index, onClick }) {
         ))}
       </div>
 
-      <div className="mt-5 border-t border-[var(--border)] pt-4">
-        <button className="text-[12px] font-medium text-black flex items-center gap-1 hover:opacity-50 transition-opacity">
-          View project →
-        </button>
-      </div>
+      {project.links && (
+        <div className="mt-5 border-t border-[var(--border)] pt-4 flex gap-6">
+          {project.links.map(({ label, href }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[12px] font-medium text-black hover:opacity-50 transition-opacity"
+            >
+              {label} ↗
+            </a>
+          ))}
+        </div>
+      )}
     </article>
   )
 }
 
 function Work() {
-  const [selected, setSelected] = useState(null)
-
   return (
     <section id="work" className="py-24 px-8 max-w-[1200px] mx-auto">
       <div className="flex items-baseline justify-between mb-16 border-b border-[var(--border-strong)] pb-4">
@@ -294,30 +263,17 @@ function Work() {
         >
           Selected Work
         </h2>
-        <span
-          style={{ fontFamily: 'var(--font-mono)' }}
-          className="text-[11px] text-[var(--muted-foreground)] tracking-widest hidden sm:block"
-        >
-          03 Projects
-        </span>
+       
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-16">
-        {PROJECTS.map((p, i) => (
-          <ProjectCard
-            key={p.num}
-            project={p}
-            index={i}
-            onClick={() => setSelected(p)}
-          />
+        {PROJECTS.map((p) => (
+          <ProjectCard key={p.num} project={p} />
         ))}
       </div>
-
-      <ProjectModal item={selected} onClose={() => setSelected(null)} />
     </section>
   )
 }
-
 function ProjectModal({ item, onClose }) {
   // Close on Escape + lock background scroll while open
   useEffect(() => {
@@ -458,12 +414,6 @@ function Playground() {
           >
             Playground
           </h2>
-          <span
-            style={{ fontFamily: 'var(--font-mono)' }}
-            className="text-[11px] text-[var(--muted-foreground)] tracking-widest hidden sm:block"
-          >
-            06 Experiments
-          </span>
         </div>
 
         <p
@@ -531,12 +481,29 @@ function About() {
         {/* Text */}
         <div>
 
+        <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
+            <div><strong>Firmware Engineer @ Midnight Sun</strong></div>
+             <ul className="ml-6" style={{ listStyleType: 'disc' }}>
+            <li>Incoming Winter 2027</li>
+            </ul>
+       </div>
+
           <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
             <div><strong>Student Researcher</strong></div>
             <ul className="ml-6" style={{ listStyleType: 'disc' }}>
               <li>DRP Mentee (Fall 2026)</li>
-              <li>Exploring Automatic Sequences</li>
-              <li>Working closely with a UW Graduate student and other students</li>
+              <li>Investigating automatic sequences and finite automata through mathematical research, mentored by a PhD student</li>
+              <li>Using Walnut, an automated theorem prover, to formulate and test conjectures about their properties</li>
+              <li>
+              <a
+                href="/research.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4 hover:text-[#8B9B83] transition-colors"
+              >
+                Final Presentation (PDF)
+              </a>
+            </li>
             </ul>
           </div>
 
@@ -555,7 +522,7 @@ function About() {
             <strong>Varsity Field Hockey</strong>
             <ul className="ml-6" style={{ listStyleType: 'disc' }}>
               <li>20–25 hours of training and competition per week</li>
-              <li>OUA Bronze Medalist</li>
+              <li>USPORTS Bronze Medalist (2027), OUA Bronze Medalist (2026)</li>
               <li>Former Team Ontario Field Hockey Player</li>
             </ul>
           </div>
@@ -599,16 +566,11 @@ function About() {
 
 function Contact() {
   return (
-    <section id="contact" className="py-28 px-8 bg-black">
+    <section id="contact" className="py-7 px-8 bg-black">
       <div className="max-w-[1200px] mx-auto">
-        <h2
-          style={{ fontFamily: 'var(--font-display)', fontWeight: 900, lineHeight: 1.05 }}
-          className="text-[clamp(40px,7vw,84px)] text-white tracking-tight mb-16 max-w-[600px]"
-        >
-          Let's build something.
-        </h2>
 
-        <div className="border-t border-white/20 pt-10 flex flex-col sm:flex-row sm:items-center gap-8 sm:gap-16">
+
+        <div className="flex flex-col sm:flex-row sm:items-center gap-8 sm:gap-16">
           {[
             { label: 'Email', href: 'mailto:aachalku@uwaterloo.ca', display: 'aachalku@uwaterloo.ca' },
             { label: 'GitHub', href: 'https://github.com/Akshata717', display: 'github.com/Akshata717' },
