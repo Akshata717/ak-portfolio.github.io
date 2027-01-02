@@ -482,7 +482,7 @@ function About() {
         <div>
 
         <div className="text-[16px] leading-[1.8] text-[#222] mb-12">
-            <div><strong>Firmware Engineer @ Midnight Sun</strong></div>
+            <div><strong>Software Engineer @ UW Orbital</strong></div>
              <ul className="ml-6" style={{ listStyleType: 'disc' }}>
             <li>Incoming Winter 2027</li>
             </ul>
